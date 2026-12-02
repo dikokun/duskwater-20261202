@@ -168,6 +168,49 @@ function drawCropShape(ctx, crop, stage, cx, cy, s) {
       fruitDot(ctx, cx - s * 0.2, cy + s * 0.12, s * 0.15, crop.fruit);
       fruitDot(ctx, cx + s * 0.22, cy - s * 0.05, s * 0.17, crop.fruit);
     }
+  } else if (crop.shape === "cap") {
+    // mushrooms: pale stems under violet caps, spotted when mature
+    for (const [dx, h, r] of [[-0.32, 0.34, 0.3], [0.02, 0.46, 0.38], [0.36, 0.28, 0.26]]) {
+      const hh = s * h * (stage === 2 ? 0.6 : 1);
+      ctx.fillStyle = crop.leaf;
+      ctx.fillRect(cx + dx * s - s * 0.07, cy + s * 0.38 - hh, s * 0.14, hh);
+      ctx.fillStyle = crop.fruit;
+      ctx.beginPath();
+      ctx.ellipse(cx + dx * s, cy + s * 0.38 - hh, s * r * (stage === 2 ? 0.7 : 1), s * r * 0.55, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+      if (stage === 4) {
+        ctx.fillStyle = "rgba(243,235,221,0.85)";
+        ctx.beginPath();
+        ctx.arc(cx + dx * s - s * r * 0.3, cy + s * 0.34 - hh, s * 0.05, 0, Math.PI * 2);
+        ctx.arc(cx + dx * s + s * r * 0.25, cy + s * 0.3 - hh, s * 0.04, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (stage === 3) blossom(ctx, cx + s * 0.42, cy + s * 0.3, s * 0.14, crop.flower);
+  } else if (crop.shape === "corn") {
+    // one thick stalk, long leaves, ears at the waist when ripe
+    ctx.strokeStyle = DW.shade(crop.leaf, 0.85);
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + s * 0.42);
+    ctx.lineTo(cx, cy - s * 0.55 * grow);
+    ctx.stroke();
+    ctx.strokeStyle = crop.leaf;
+    ctx.lineWidth = 3;
+    for (const [dir, yy] of [[-1, 0.15], [1, -0.05], [-1, -0.25]]) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + s * yy);
+      ctx.quadraticCurveTo(cx + dir * s * 0.4, cy + s * (yy - 0.1), cx + dir * s * 0.55, cy + s * (yy + 0.22));
+      ctx.stroke();
+    }
+    if (stage >= 3) {
+      ctx.fillStyle = crop.fruit;
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.ellipse(cx + dir * s * 0.2, cy + s * 0.05, s * 0.11, s * 0.2, dir * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
   }
 }
 

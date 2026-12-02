@@ -182,9 +182,9 @@ function drawAlmanac(ctx, run) {
   dim(ctx);
   const P = DW.palette;
   const x = DW.W / 2 - 360;
-  const y = 90;
+  const y = 70;
   const w = 720;
-  const h = 540;
+  const h = 570;
   card(ctx, x, y, w, h);
   ctx.fillStyle = P.ink;
   ctx.textAlign = "center";
@@ -192,15 +192,15 @@ function drawAlmanac(ctx, run) {
   ctx.fillText("THE GARDENER'S ALMANAC", DW.W / 2, y + 38);
   ctx.textAlign = "left";
   ctx.font = "700 12.5px system-ui, sans-serif";
-  ctx.fillText("CROP            DAYS  THIRST  FAVOURED   SEED  SELL  KIND", x + 36, y + 72);
-  ctx.font = "600 13px system-ui, sans-serif";
+  ctx.fillText("CROP            DAYS  THIRST  FAVOURED   SEED  SELL  KIND", x + 36, y + 68);
+  ctx.font = "600 12.5px system-ui, sans-serif";
   [...DW.CROPS, ...DW.HYBRIDS].forEach((crop, i) => {
-    const yy = y + 96 + i * 21;
+    const yy = y + 90 + i * 19;
     const row = `${crop.name.padEnd(16)}${String(crop.days).padEnd(6)}${crop.thirst.padEnd(9)}${crop.season.padEnd(11)}${(crop.seed ? crop.seed + "c" : "—").padEnd(6)}${crop.sell + "c"}  ${crop.kind}${crop.everbearing ? " · everbearing" : ""}${crop.regrowNights ? ` · regrows ${crop.regrowNights}` : ""}`;
     ctx.fillText(row, x + 36, yy);
   });
-  const base = y + 96 + 11 * 21 + 18;
-  ctx.font = "600 13.5px system-ui, sans-serif";
+  const base = y + 90 + 17 * 19 + 20;
+  ctx.font = "600 13px system-ui, sans-serif";
   const lines = [
     "Growth counts watered nights: a crop advances when its bed ends the night at or above",
     "its thirst — and a bed over 100 moisture is Soaked. Two soaked nights can rot a crop.",
@@ -210,10 +210,10 @@ function drawAlmanac(ctx, run) {
     "greenhouse row never do. Fill the season quota for a Seed Grant and festival points.",
     "Tools: 1 Can · 2 Hoe · 3 Pouch · 4 Sickle · 5 Compost · E sleep · B bench · Tab orders · M mute",
   ];
-  lines.forEach((line, i) => ctx.fillText(line, x + 36, base + i * 20));
+  lines.forEach((line, i) => ctx.fillText(line, x + 36, base + i * 19));
   ctx.textAlign = "center";
   ctx.font = "700 13px system-ui, sans-serif";
-  ctx.fillText("Any key closes the almanac", DW.W / 2, y + h - 18);
+  ctx.fillText("Any key closes the almanac", DW.W / 2, y + h - 16);
   ctx.textAlign = "left";
 }
 

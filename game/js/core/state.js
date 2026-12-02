@@ -48,7 +48,7 @@ DW.createRun = function (seed) {
     coins: B.startCoins,
     compost: B.startCompost,
     coinsEarned: 0,
-    seeds: { dewbean: 6, emberpepper: 4, chalkradish: 4, bellvine: 2 },
+    seeds: { dewbean: 6, emberpepper: 4, chalkradish: 4, bellvine: 2, mistcap: 2 },
     crate: {}, // cropId -> { normal, silver, gold } counts
     canCharges: B.canCharges,
     tool: 0, // index into DW.TOOLS

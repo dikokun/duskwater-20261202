@@ -20,11 +20,11 @@ DW.layoutHud = function (run) {
   const satchelSlots = [];
   const allSeeds = [...DW.CROPS, ...DW.HYBRIDS];
   allSeeds.forEach((crop, i) => {
-    const col = i % 4;
-    const row = Math.floor(i / 4);
-    satchelSlots.push({ x: 16 + col * 62, y: 598 + row * 39, w: 56, h: 34, cropId: crop.id });
+    const col = i % 6;
+    const row = Math.floor(i / 6);
+    satchelSlots.push({ x: 14 + col * 57, y: 598 + row * 39, w: 52, h: 34, cropId: crop.id });
   });
-  const beltSlots = DW.TOOLS.map((tool, i) => ({ x: 396 + i * 66, y: 640, w: 60, h: 58, tool: i }));
+  const beltSlots = DW.TOOLS.map((tool, i) => ({ x: 390 + i * 66, y: 640, w: 60, h: 58, tool: i }));
   const orderCards = run.orders.map((order, i) => ({ x: 960, y: 108 + i * 62, w: 304, h: 56, order }));
   const propButtons = Object.keys(DW.PROPS).map((kind, i) => ({ x: 960, y: 338 + i * 32, w: 304, h: 30, kind }));
   const crateStacks = Object.keys(run.crate)
@@ -202,14 +202,14 @@ function drawInspector(ctx, run, view) {
 
 function drawSatchel(ctx, run, layout) {
   const P = DW.palette;
-  panel(ctx, 8, 548, 264, 164);
+  panel(ctx, 8, 548, 352, 164);
   ctx.fillStyle = P.ink;
   ctx.textAlign = "left";
   ctx.font = "800 14px Georgia, serif";
   ctx.fillText("SEED SATCHEL", 20, 572);
   ctx.font = "600 10.5px system-ui, sans-serif";
   ctx.textAlign = "right";
-  ctx.fillText("click: choose · right-click: buy", 264, 590);
+  ctx.fillText("click: choose · right-click: buy", 350, 590);
   ctx.textAlign = "left";
   for (const slot of layout.satchelSlots) {
     const crop = DW.cropById(slot.cropId);
@@ -220,30 +220,30 @@ function drawSatchel(ctx, run, layout) {
     ctx.fill();
     ctx.fillStyle = count > 0 ? crop.fruit : "rgba(43,36,56,0.25)";
     ctx.beginPath();
-    ctx.arc(slot.x + 13, slot.y + 18, 8, 0, Math.PI * 2);
+    ctx.arc(slot.x + 12, slot.y + 15, 7.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = P.ink;
     ctx.font = "700 12px system-ui, sans-serif";
-    ctx.fillText(String(count), slot.x + 27, slot.y + 23);
-    ctx.font = "600 9px system-ui, sans-serif";
-    ctx.fillText(crop.name.split(" ")[0], slot.x + 4, slot.y + 33);
+    ctx.fillText(String(count), slot.x + 25, slot.y + 20);
+    ctx.font = "600 8.5px system-ui, sans-serif";
+    ctx.fillText(crop.name.split(" ")[0], slot.x + 4, slot.y + 30);
   }
 }
 
 function drawBelt(ctx, run, layout) {
   const P = DW.palette;
-  panel(ctx, 384, 548, 352, 164);
+  panel(ctx, 376, 548, 360, 164);
   ctx.fillStyle = P.ink;
   ctx.textAlign = "left";
   ctx.font = "800 14px Georgia, serif";
-  ctx.fillText("TOOLS", 396, 572);
+  ctx.fillText("TOOLS", 388, 572);
   ctx.font = "600 11.5px system-ui, sans-serif";
   const tool = DW.TOOLS[run.tool];
   let hint = tool.blurb;
   if (tool.id === "pouch") hint = `Sowing: ${DW.cropById(run.selectedSeed).name} — wheel or satchel picks the seed`;
   if (tool.id === "can") hint = `Watering can: ${run.canCharges} of ${DW.BALANCE.canCharges} charges · the well refills it`;
   if (tool.id === "compost") hint = `Compost in hand: ${run.compost} · work it into an empty bed`;
-  ctx.fillText(hint, 396, 592);
+  ctx.fillText(hint, 388, 592);
   for (const slot of layout.beltSlots) {
     const t = DW.TOOLS[slot.tool];
     const active = run.tool === slot.tool;
@@ -261,7 +261,7 @@ function drawBelt(ctx, run, layout) {
     for (let i = 0; i < DW.BALANCE.canCharges; i++) {
       ctx.fillStyle = i < run.canCharges ? P.canal : "rgba(43,36,56,0.15)";
       ctx.beginPath();
-      ctx.arc(404 + i * 13, 622, 4.4, 0, Math.PI * 2);
+      ctx.arc(398 + i * 13, 622, 4.4, 0, Math.PI * 2);
       ctx.fill();
     }
   }
