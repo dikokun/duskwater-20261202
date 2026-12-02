@@ -53,7 +53,10 @@ DW.resolveNight = function (run) {
       run.dayOfSeason = 1;
       for (const line of DW.changeSeason(run)) lines.push(line);
     }
-    run.weather = DW.rollWeather(run);
+    // tomorrow's weather is the forecast the ribbon showed all day;
+    // a fresh forecast for the day after is rolled in its place
+    run.weather = run.forecast || DW.rollWeather(run);
+    run.forecast = DW.rollWeather(run);
     DW.fillBoard(run);
   }
 

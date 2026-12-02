@@ -85,6 +85,7 @@ const SHOT_PRESETS = {
     run.canCharges = 7;
     run.tool = 0;
     Object.assign(run.farmer, { x: 318, y: 266, facing: 1, pose: "pour" });
+    run.forecast = "Rain";
     run.seeds = { dewbean: 3, emberpepper: 2, chalkradish: 4, glimmerwheat: 1, moonmelon: 2, hollowgourd: 1, bellvine: 2, suncurl: 1, amberpea: 2, mistcap: 3, paleheart: 1, tallcorn: 2, sunberry: 2, smokeroot: 1, lanternfruit: 0 };
     run.crate = {
       emberpepper: { normal: 5, silver: 0, gold: 0 },
@@ -126,6 +127,7 @@ const SHOT_PRESETS = {
     run.canCharges = 9;
     run.tool = 3; // the sickle, mid-harvest
     Object.assign(run.farmer, { x: 182, y: 198, facing: 1, pose: "pick" });
+    run.forecast = "Sunny";
     run.selectedSeed = "emberpepper";
     run.seeds = { dewbean: 2, emberpepper: 1, chalkradish: 4, glimmerwheat: 1, moonmelon: 1, hollowgourd: 1, bellvine: 2, suncurl: 0, amberpea: 2, mistcap: 1, sunberry: 1, tallcorn: 1, paleheart: 0, smokeroot: 2, lanternfruit: 0 };
     run.crate = {
@@ -168,6 +170,7 @@ const SHOT_PRESETS = {
     run.canCharges = 12;
     run.tool = 0;
     Object.assign(run.farmer, { x: 92, y: 330, facing: 1, pose: null });
+    run.forecast = "Cloudy";
     run.seeds = { dewbean: 2, emberpepper: 1, chalkradish: 4, glimmerwheat: 1, moonmelon: 1, hollowgourd: 1, bellvine: 2, suncurl: 0, amberpea: 2, mistcap: 1, sunberry: 1, tallcorn: 1, paleheart: 0, smokeroot: 2, lanternfruit: 0 };
     run.crate = {
       emberpepper: { normal: 6, silver: 0, gold: 0 },
@@ -215,6 +218,7 @@ const SHOT_PRESETS = {
     run.canCharges = 12;
     run.tool = 2;
     Object.assign(run.farmer, { x: 898, y: 262, facing: -1, pose: null });
+    run.forecast = "Storm";
     run.selectedSeed = "chalkradish";
     run.discovered = ["glasschili", "chandlermelon"];
     run.seeds = { dewbean: 2, emberpepper: 1, chalkradish: 5, glimmerwheat: 0, moonmelon: 1, hollowgourd: 2, bellvine: 1, suncurl: 0, amberpea: 3, glasschili: 1, chandlermelon: 0, mistcap: 1, smokeroot: 3, lanternfruit: 1, paleheart: 0, tallcorn: 0, sunberry: 0 };

@@ -77,6 +77,7 @@ DW.createRun = function (seed) {
   // the field's beds, then the greenhouse row past the field's edge
   const total = DW.GRID.cols * DW.GRID.rows + (DW.GLASS_BEDS || 3);
   for (let i = 0; i < total; i++) run.beds.push(DW.createBed());
+  run.forecast = DW.rollWeather(run); // tomorrow's sky, known today
   return run;
 };
 

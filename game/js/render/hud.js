@@ -59,7 +59,7 @@ function drawCalendar(ctx, run) {
   ctx.textAlign = "right";
   const hh = Math.floor(run.hour);
   const mm = Math.floor((run.hour - hh) * 60);
-  ctx.fillText(`${DW.weatherGlyph(run.weather)} ${run.weather} · ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`, 906, 32);
+  ctx.fillText(`${DW.weatherGlyph(run.weather)} ${run.weather} · ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")} · tomorrow ${DW.weatherGlyph(run.forecast)}`, 906, 32);
   ctx.font = "600 12.5px system-ui, sans-serif";
   ctx.fillText(`Day ${run.day}/30`, 906, 55);
 }
