@@ -105,6 +105,9 @@ function useTool(run, view, index) {
   }
 }
 
+// the farmer calls this when he reaches a queued bed
+DW.useTool = useTool;
+
 // sellStack(run, cropId): sell everything the crate holds of a crop.
 function sellStack(run, cropId) {
   const crop = DW.cropById(cropId);
@@ -209,7 +212,7 @@ function clickAt(run, view, x, y, button) {
     }
   }
   const index = DW.tileAtPoint(x, y);
-  if (index >= 0 && button === 0) useTool(run, view, index);
+  if (index >= 0 && button === 0) DW.requestWork(run, index);
 }
 
 // cycleSeed(run, dir): the wheel walks the satchel while the pouch
@@ -288,7 +291,7 @@ DW.bindInput = function (canvas, run, view) {
     if (key >= "1" && key <= "5") run.tool = Number(key) - 1;
     else if (key === " ") {
       ev.preventDefault();
-      if (view.hover >= 0) useTool(run, view, view.hover);
+      if (view.hover >= 0) DW.requestWork(run, view.hover);
     } else if (key === "e") {
       DW.requestSleep(run);
       DW.sfx("night");

@@ -58,12 +58,12 @@ DW.boot = function () {
     view.t += dt;
     if (view.pourT > 0 && view.pourT < 9000) view.pourT = Math.max(0, view.pourT - dt);
     if (run.messageT > 0 && run.messageT < 9000) run.messageT = Math.max(0, run.messageT - dt);
-    if (!shotMode) DW.tickClock(run, dt);
+    if (!shotMode) {
+      DW.tickClock(run, dt);
+      DW.updateFarmer(run, view, dt);
+    }
     DW.drawScene(ctx, run, view);
     DW.drawHud(ctx, run, view);
-    if (!run.morningOpen && !run.benchOpen && !run.helpOpen && !run.titleOpen && !run.over) {
-      DW.drawHeldTool(ctx, run, view);
-    }
     DW.drawOverlays(ctx, run, view);
     if (!ready) {
       ready = true;

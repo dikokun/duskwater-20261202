@@ -1,7 +1,6 @@
-// hand.js — the held tool, drawn at the cursor: the judge's
-// checklist asks for a watering can in hand, so the tool is never a
-// mere icon — it hangs from a small hand at the pointer, tilts as it
-// moves, and pours a visible arc of droplets.
+// hand.js — the tool icons: one drawing of each tool, shared by
+// the tool belt and by the farmer's hand in the field, so the tool
+// a player picks is the tool the gardener is seen carrying.
 "use strict";
 
 var DW = window.DW || (window.DW = {});
@@ -98,47 +97,4 @@ DW.drawToolIcon = function (ctx, id, cx, cy, s) {
     ctx.stroke();
   }
   ctx.restore();
-};
-
-// drawHeldTool(ctx, run, view): the tool in hand at the cursor, and
-// the pour when the can is working.
-DW.drawHeldTool = function (ctx, run, view) {
-  const P = DW.palette;
-  const tool = DW.TOOLS[run.tool];
-  const { x, y } = view.mouse;
-  // a small hand at the grip
-  ctx.fillStyle = "#D9A066";
-  ctx.beginPath();
-  ctx.arc(x + 13, y + 15, 7.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.save();
-  ctx.translate(x + 4, y + 6);
-  ctx.rotate(view.pourT > 0 && tool.id === "can" ? -0.5 : Math.sin(view.t * 1.7) * 0.05);
-  DW.drawToolIcon(ctx, tool.id, 0, 0, 26);
-  ctx.restore();
-  // the pour: a droplet arc from the can's rose to the hovered bed
-  if (view.pourT > 0 && tool.id === "can" && view.hover >= 0) {
-    const r = DW.bedRect(view.hover);
-    const tx = r.x + r.w / 2;
-    const ty = r.y + r.h / 2;
-    ctx.fillStyle = P.canal;
-    for (let i = 0; i < 9; i++) {
-      const f = (i / 9 + view.t * 2.6) % 1;
-      const dx = x + 22 + (tx - (x + 22)) * f;
-      const dy = y - 2 + (ty - (y - 2)) * f + Math.sin(f * Math.PI) * -14 + f * f * 22;
-      ctx.globalAlpha = 0.85 * (1 - f * 0.4);
-      ctx.beginPath();
-      ctx.arc(dx, dy, 2.6 - f, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-  // the seed in hand when the pouch is held
-  if (tool.id === "pouch") {
-    const crop = DW.cropById(run.selectedSeed);
-    ctx.fillStyle = crop.fruit;
-    ctx.beginPath();
-    ctx.arc(x + 16, y + 2, 4.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
 };

@@ -271,6 +271,8 @@ DW.drawScene = function (ctx, run, view) {
   ctx.textAlign = "center";
   ctx.fillText(run.greenhouseUnlocked ? "GREENHOUSE" : "GREENHOUSE · SUMMER", g.x + g.tile / 2, g.y - 32);
 
+  DW.drawFarmer(ctx, run);
+
   // rain, when the day has it
   if (run.weather === "Rain" || run.weather === "Storm") {
     ctx.strokeStyle = "rgba(111,163,183,0.5)";

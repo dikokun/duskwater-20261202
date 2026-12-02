@@ -53,6 +53,7 @@ DW.createRun = function (seed) {
     canCharges: B.canCharges,
     tool: 0, // index into DW.TOOLS
     selectedSeed: "dewbean",
+    farmer: { x: 480, y: 486, queue: [], actT: 0, actBed: null, facing: 1, walkPhase: 0, pose: null },
     beds: [],
     props: { scarecrow: null, beehive: null, sprinkler: null },
     greenhouseUnlocked: false,
